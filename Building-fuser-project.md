@@ -14,13 +14,13 @@ Build issue is tracked here: https://github.com/NVIDIA/Fuser/issues/101. If you 
 4. Install required pip modules: `pip install -r requirements.txt`;
 5. Build nvfuser with `python setup.py develop`;
 
-# Note for developers
-
 A few note on pytorch standalone build:
 1. nightly pip from pytorch currently doesn't work for our cpp tests: https://github.com/pytorch/pytorch/issues/98093
 2. there was some packaging issue with pytorch that has been patched (https://github.com/pytorch/pytorch/pull/97404), So as of today 3/31/2023, nightly pip wheel *should* work, but pytorch 2.0 pip wheel doesn't.
 
-For our PRs changing build system. We kindly ask you to verify it in all three uses:
+# Note for developers
+
+For PRs changing build system. We kindly ask you to verify it in all three uses:
 1. submodule build;
 2. standalone build against your locally build `pytorch`;
 3. [somewhat optional] standalone build against a pip installed `pytorch`; (note that since upstream pip package has issues, you might want to build a pip wheel locally and use that instead)
