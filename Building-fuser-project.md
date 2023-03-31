@@ -21,6 +21,9 @@ A few note on pytorch standalone build:
 # Note for developers
 
 For PRs changing build system. We kindly ask you to verify it in all three uses:
+
 1. submodule build;
 2. standalone build against your locally build `pytorch`;
 3. [somewhat optional] standalone build against a pip installed `pytorch`; (note that since upstream pip package has issues, you might want to build a pip wheel locally and use that instead)
+
+Additionally, maybe also check the build tracking PR and see if you can check one of those boxes and put a link there to claim the credit!: https://github.com/NVIDIA/Fuser/issues/101
