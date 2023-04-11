@@ -17,6 +17,7 @@ Build issue is tracked here: https://github.com/NVIDIA/Fuser/issues/101. If you 
 A few note on pytorch standalone build:
 1. nightly pip from pytorch currently doesn't work for our cpp tests: https://github.com/pytorch/pytorch/issues/98093
 2. there was some packaging issue with pytorch that has been patched (https://github.com/pytorch/pytorch/pull/97404), So as of today 3/31/2023, nightly pip wheel *should* work, but pytorch 2.0 pip wheel doesn't.
+3. if you want to use `python setup.py install` or `python setup.py develop`, currently there's some packaging issue where the extension module is not picked up by the package. So you might want to run the command twice. See issue #153
 
 # Note for developers
 
