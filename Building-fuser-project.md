@@ -28,3 +28,11 @@ For PRs changing build system. We kindly ask you to verify it in all three uses:
 3. [somewhat optional] standalone build against a pip installed `pytorch`; (note that since upstream pip package has issues, you might want to build a pip wheel locally and use that instead)
 
 Additionally, maybe also check the build tracking PR and see if you can check one of those boxes and put a link there to claim the credit!: https://github.com/NVIDIA/Fuser/issues/101
+
+# Pip wheel build and usage
+
+After finish standalone build step 1-5 above, you can run `python setup.py bdist_wheel` to build a pip wheel. Which can be distributed and used on top of a pip installed pytorch wheel pacakge.
+A few notes:
+* _**Build against upstream pip package**_ - if you need to work with upstream distributed pytorch https://pytorch.org/, you need to make sure that you nvfuser is built against a pytorch library with the same CXX ABI flag, otherwise, you are going to see undefined symbols. The safest bet is just build against upstream pip package directly!
+* _**Specify additional pip packages**_ - currently upstream pytorch pip package can run on system with no cuda installation, there's some complicated story on how we link against libnvrtc. Long story short, you need to specify the _**proper**_ nvrtc as required pacakge. This can be done via specify `-install_requires=...` in the setup.py script. i.e. `python setup.py bdist_wheel --no-test --no-benchmark -install_requires=nvidia-cuda-nvrtc-cu12` (note that I'm also skipping test & benchmark during the build since those are not packaged by pip wheel neither).
+* _**Patch nvfuser binary for pip installation**_ - after nvfuser pip package is installed on your local machine, we need to swap nvfuser library targets with what upstream pytorch ships. Simply running `patch-nvfuser` (which is defined as a wheel entry_point) would be enough
