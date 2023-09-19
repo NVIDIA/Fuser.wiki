@@ -15,19 +15,13 @@ detailed guide.
 ## Test nvfuser
 
 ```
-$ bin/nvfuser_tests
-```
-
-Optionally, specify which test(s) to run via `--gtest_filter`, e.g.,
-
-```
-$ bin/nvfuser_tests --gtest_filter=NVFuserTest.DynamicTransformIssue418_CUDA
+$ bin/nvfuser_tests [--gtest_filter=<FILTER_REGEX>]
 ```
 
 ## Benchmark nvfuser
 
 ```
-$ bin/nvfuser_bench
+$ bin/nvfuser_bench [--benchmark_filter=<FILTER_REGEX>]
 ```
 
 Often, you'd like to measure the performance impact of a change.
@@ -50,8 +44,7 @@ Use the `NVFUSER_DUMP` environment variable to control what intermediate results
 to dump and verbose logging. It can be prepended to any command that launches
 nvfuser, e.g., `bin/nvfuser_tests`, `bin/nvfuser_bench` and `python3
 a_python_script_that_imports_and_runs_nvfuser.py`.
-https://github.com/NVIDIA/Fuser/blob/f978d7758d678e8f711a20791e6d9bc32b17acc6/csrc/options.cpp#L103
-lists all dumping options.
+`csrc/options.cpp` lists all dumping options and their meanings.
 
 Examples:
 * `NVFUSER_DUMP=cuda_kernel` prints the generated CUDA kernels.
