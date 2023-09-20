@@ -6,6 +6,7 @@
 # Optionally, fetch a remote branch
 $ git fetch origin <BRANCH_NAME>
 $ git switch <BRANCH_NAME>
+
 $ pip install -e .
 ```
 
