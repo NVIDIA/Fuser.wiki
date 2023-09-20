@@ -25,16 +25,22 @@ $ bin/nvfuser_tests [--gtest_filter=<FILTER_REGEX>]
 $ bin/nvfuser_bench [--benchmark_filter=<FILTER_REGEX>]
 ```
 
+It includes non-nvFuser based benchmarks. To run only the nvFuser-based benchmarks:
+
+```
+$ bin/nvfuser_bench --benchmark_filter=NvFuserScheduler
+``
+
 Often, you'd like to measure the performance impact of a change.
 
 ```
 $ git checkout <BASE_BRANCH>
 $ pip install -e .
-$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=base.json
+$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=base.json --benchmark_filter=NvFuserScheduler --benchmark_min_time=0.01
 
 $ git checkout <COMPARE_BRANCH>
 $ pip install -e .
-$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=compare.json
+$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=compare.json --benchmark_filter=NvFuserScheduler --benchmark_min_time=0.01
 
 $ third_party/benchmark/tools/compare.py benchmarks base.json compare.json
 ```
