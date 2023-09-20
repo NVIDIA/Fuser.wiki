@@ -30,9 +30,11 @@ Often, you'd like to measure the performance impact of a change.
 $ git checkout <BASE_BRANCH>
 $ pip install -e .
 $ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=base.json
+
 $ git checkout <COMPARE_BRANCH>
 $ pip install -e .
 $ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=compare.json
+
 $ third_party/benchmark/tools/compare.py benchmarks base.json compare.json
 ```
 
