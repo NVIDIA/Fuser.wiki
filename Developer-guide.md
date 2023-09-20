@@ -29,7 +29,7 @@ It includes non-nvFuser based benchmarks. To run only the nvFuser-based benchmar
 
 ```
 $ bin/nvfuser_bench --benchmark_filter=NvFuserScheduler
-``
+```
 
 Often, you'd like to measure the performance impact of a change.
 
