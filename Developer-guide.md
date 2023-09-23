@@ -67,3 +67,10 @@ $ gdb --args bin/nvfuser_tests --gtest_filter=<FILTER>
 (gdb) catch throw
 (gdb) r
 ```
+
+### asan
+
+```
+$ python setup.py develop --build-with-asan
+$ ASAN_OPTIONS=protect_shadow_gap=0 <CMD>
+```
