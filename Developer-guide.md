@@ -72,5 +72,6 @@ $ gdb --args bin/nvfuser_tests --gtest_filter=<FILTER>
 
 ```
 $ python setup.py develop --build-with-asan
+# The ASAN_OPTIONS is needed to work around https://github.com/google/sanitizers/issues/629.
 $ ASAN_OPTIONS=protect_shadow_gap=0 <CMD>
 ```
