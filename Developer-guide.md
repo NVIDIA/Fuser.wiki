@@ -75,3 +75,20 @@ $ python setup.py develop --build-with-asan
 # The ASAN_OPTIONS is needed to work around https://github.com/google/sanitizers/issues/629.
 $ ASAN_OPTIONS=protect_shadow_gap=0 <CMD>
 ```
+
+### Profile heap
+
+```
+# Install tcmalloc and some other tools. 
+$ sudo apt install google-perftools
+
+$ LD_PRELOAD=<path to libtcmalloc.so> HEAPPROFILE=/tmp/<NAME> <CMD>
+```
+
+The above command should print out "Starting tracking the heap" at the beginning. During or at the end of the program execution, you should be able to see something like "Dumping heap profile to /tmp/<NAME>.<NUMBER>.heap". These are the dumped heap profiles to be examined by `pprof`. 
+
+```
+$ sudo apt install golang
+$ $HOME/go/bin/pprof -dot -output /tmp/<NAME>.dot /tmp/<NAME>.<NUMBER>.heap
+$ dot -Tpng /tmp/<NAME>.dot -o /tmp/<NAME>.png
+```
