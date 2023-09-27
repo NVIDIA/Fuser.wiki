@@ -109,6 +109,7 @@ $ ASAN_OPTIONS=protect_shadow_gap=0 <CMD>
 # Install tcmalloc and some other tools. 
 $ sudo apt install google-perftools
 
+# For me, tcmalloc was installed at /usr/lib/x86_64-linux-gnu/libtcmalloc.so.4
 $ LD_PRELOAD=<path to libtcmalloc.so> HEAPPROFILE=/tmp/<NAME> <CMD>
 ```
 
