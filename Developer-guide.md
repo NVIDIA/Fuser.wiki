@@ -116,6 +116,7 @@ The above command should print out "Starting tracking the heap" at the beginning
 
 ```shell
 $ sudo apt install golang
+$ go install github.com/google/pprof@latest
 $ $HOME/go/bin/pprof -dot -output /tmp/<NAME>.dot /tmp/<NAME>.<NUMBER>.heap
 $ dot -Tpng /tmp/<NAME>.dot -o /tmp/<NAME>.png
 ```
