@@ -25,7 +25,7 @@ $ bin/nvfuser_tests [--gtest_filter=<FILTER_REGEX>]
 $ bin/nvfuser_bench [--benchmark_filter=<FILTER_REGEX>]
 ```
 
-It includes non-nvFuser based benchmarks. To run only the nvFuser-based benchmarks:
+To run only the nvFuser-based benchmarks:
 
 ```shell
 $ bin/nvfuser_bench --benchmark_filter=NvFuserScheduler
@@ -34,23 +34,12 @@ $ bin/nvfuser_bench --benchmark_filter=NvFuserScheduler
 Often, you'd like to measure the performance impact of a change.
 
 ```shell
-$ git checkout <BASE_BRANCH>
-$ pip install -e .
-$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=base.json --benchmark_filter=NvFuserScheduler --benchmark_min_time=0.01
-
-$ git checkout <COMPARE_BRANCH>
-$ pip install -e .
-$ bin/nvfuser_benchmark --benchmark_format=json --benchmark_out=compare.json --benchmark_filter=NvFuserScheduler --benchmark_min_time=0.01
-
-$ third_party/benchmark/tools/compare.py benchmarks base.json compare.json
+$ python tools/compare_benchmark.py <baseline_branch_or_commit> <contender_branch_or_commit> <out_dir> -- <args to bin/nvfuser_bench, e.g., --benchmark_filter=NvFuserScheduler>
 ```
 
-nvFuser has thousands of microbenchmarks and it's hard to show them in one screen. You can use `tools/summarize_benchmark_comparison.py` to summarize the time changes.
+This script builds and runs both the baseline and the contender, and compares the two results. It also skips the expensive benchmarking when `<out_dir>` already contains `<baseline_branch_or_commit>.json` or `<contender_branch_or_commit>.json`. Below is an example output. 
 
-```shell
-$ third_party/benchmark/tools/compare.py -d comparison.json benchmarks base.json compare.json
-
-$ python tools/summarize_benchmark_comparison.py comparison.json comparison.png
+```
 Top 5 improvements:
   Benchmark NvFuserScheduler_LayerNorm_fp16___GRAPH/NvFuserScheduler_LayerNorm_fp16/16/2097152/manual_time changed from 235.70649740466797 seconds 173.04190461790853 (0.73x)
   Benchmark NvFuserScheduler_LayerNorm_fp16___GRAPH/NvFuserScheduler_LayerNorm_fp16/8/2097152/manual_time changed from 138.39395947220675 seconds 102.51789488799382 (0.74x)
@@ -65,12 +54,12 @@ Top 5 regressions:
   Benchmark NvFuserScheduler_Reduction_Outer_fp16___GRAPH/NvFuserScheduler_Reduction_Outer_fp16/2/4096/manual_time changed from 6.264241068695716 seconds 6.77447848660655 (1.08x)
   Benchmark NvFuserScheduler_BatchNorm_nhwc_fp16___GRAPH/NvFuserScheduler_BatchNorm_nhwc_fp16/2/8/2/manual_time changed from 7.216345496261045 seconds 7.765639299028032 (1.08x)
 
-Saved the histogram of time changes to /home/me/workspace/ca_cs_root_comparison.png.
+Saved the histogram of time changes to /home/me/workspace/benchmark_test/histogram.png. 
 
-$ open comparison.png
+$ open /home/me/workspace/benchmark_test/histogram.png
 ```
 
-![comparison.png](https://github.com/NVIDIA/Fuser/assets/2772612/e63d0aed-54c3-4e2a-95dc-7852c5f0af06)
+![histogram.png](https://github.com/NVIDIA/Fuser/assets/2772612/e63d0aed-54c3-4e2a-95dc-7852c5f0af06)
 
 ## Debug nvFuser
 
