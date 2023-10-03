@@ -110,3 +110,25 @@ $ go install github.com/google/pprof@latest
 $ $HOME/go/bin/pprof -dot -output /tmp/<NAME>.dot /tmp/<NAME>.<NUMBER>.heap
 $ dot -Tpng /tmp/<NAME>.dot -o /tmp/<NAME>.png
 ```
+
+### Profile kernels
+
+You can do that with `nvprof` or `ncu`. For example,
+
+```
+$ nsys nvprof --print-gpu-trace <CMD>
+```
+
+```
+$ ncu -k <KERNEL_NAME_FILTER> <CMD>
+```
+
+Unlike `nvprof`, `ncu` by default tries to stabilize measurement by flushing GPU caches and locking clocks. `ncu -h` for knobs to change that behavior. 
+
+For better UI, you can let `ncu` export profiling results to `.ncu-rep` remotely and open that from the Nsight Compute GUI on your host (e.g. a MacBook). Note that Nsight Compute is a different tool from Nsight Systems. 
+
+```
+$ ncu -o <OUTPUT_NAME> <OTHER_OPTIONS> <CMD>
+...
+==PROF== Report: <OUTPUT_NAME>.ncu-rep
+```
