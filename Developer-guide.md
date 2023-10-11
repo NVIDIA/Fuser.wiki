@@ -7,6 +7,9 @@
 $ git fetch origin <BRANCH_NAME>
 $ git switch <BRANCH_NAME>
 
+# Only needed initially or when submodules are updated. 
+$ git submodule update --init --recursive
+
 $ pip install -e .
 ```
 
