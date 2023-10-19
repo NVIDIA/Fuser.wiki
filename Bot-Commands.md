@@ -1,10 +1,15 @@
 CI bot commands:
 ```
-usage: !build
-    --codegen   Run codegen diff tests
+Usage: !build [options]
+  Options:
+    --codegen
+      Run codegen diff jobs
+      Default: false
+
 ```
 
 Example:
 ```
 !build --codegen
 ```
+
