@@ -4,7 +4,7 @@ CI bot commands:
 ```
 Usage: !build [options]
   Options:
-    --codegen
+    --diff
       Run codegen diff jobs
       Default: false
 
@@ -12,6 +12,6 @@ Usage: !build [options]
 
 Example:
 ```
-!build --codegen
+!build --diff
 ```
 
