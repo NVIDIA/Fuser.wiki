@@ -1,6 +1,7 @@
 *(This page is generated. Don't directly edit here. Your changes may be overwritten in future updates.)*
 
 The `!build` command without any option runs a default set of jobs, including C++ and python tests, examples build and run, sanity checks, etc.
+You may use the options below to run extra optional tests.
 
 CI bot commands:
 ```
