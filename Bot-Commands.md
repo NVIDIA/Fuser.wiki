@@ -8,8 +8,9 @@ CI bot commands:
 Usage: !build [options]
   Options:
     --diff
-      Run codegen diff jobs
-      Default: false
+      Run codegen diff jobs (fast): python tests and binary tests
+    --diff-bench
+      Run codegen diff jobs (slow): binary benchmark
 
 ```
 
