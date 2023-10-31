@@ -14,7 +14,6 @@ Usage: !build [options]
       Run codegen diff jobs (fast): python tests and binary tests
     --diff-bench
       Run codegen diff jobs (slow): binary benchmark
-
 ```
 
 Example:
