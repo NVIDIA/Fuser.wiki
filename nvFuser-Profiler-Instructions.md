@@ -31,6 +31,14 @@ A Cuda Device Synchronize is executed prior to each measured fusion in order to 
   * `S-Stm` _(verbose)_ - The stream id of the kernel execution.
   * `S-DeviceName` _( verbose)_ - The market name of the device used for kernel execution.
   * `S-PeakBW(GB/s)` _( verbose)_ - The Peak Bandwidth of the device used for execution.
+
+# Limitations
+This profiler is adding device synchronizations prior to every fusion.  Therefore, this profiling is not suitable for end-to-end profiling of a network where you should expect nvFuser's host work to overlap with previous device work.  This profiler is suitable for measuring the host and device activity of an individual fusion and its kernel.
+
+For End-to-End measure these Nsight Systems commands are appropriate:
+* Print trace to console: `nsys nvprof --print-gpu-trace <Your Program>`
+* Create an Nsys Report: `nsys profile -w true -t cublas,cuda,nvtx,osrt -o <Report Name> <Your Program>`
+
   
 # ENV Variable `NVFUSER_PROF` Values to Enable Profiling
 All environment variables minimally enable the Fusion Profiler that populates the `FusionProfile` object.
