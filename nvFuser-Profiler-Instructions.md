@@ -14,7 +14,7 @@ A Cuda Device Synchronize is executed prior to each measured fusion in order to 
   * `In(MB)` _( verbose)_ - The size of the fusion inputs in MBs.
   * `Out(MB)` _( verbose)_ - The size of the fusion outputs in MBs.
 * Segment Information 
-  * `Seg#` = The segment index found in the line
+  * `S-Seg#` = The segment index found in the line
   * `S-KerName` - The Cuda Kernel's short name
   * `S-KerTm(ms)` - The CUPTI profiled Kernel Time for the given segment
   * `S-CmpTm(ms)` _( verbose)_ - The Compile Time for the given segment if kernels are compiled without Parallel Compilation.
