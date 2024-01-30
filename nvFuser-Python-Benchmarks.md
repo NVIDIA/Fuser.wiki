@@ -1,5 +1,5 @@
 The python benchmarks use `pytest-benchmark` and `torch.profiler` 
-## Usage:
+## Usage
 To benchmark any target function, use `run_benchmark` (implemented in `core.py`):
 
 `run_benchmark(benchmark, target_function, function_inputs, rounds=10, warmup_rounds=1)`
