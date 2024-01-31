@@ -20,5 +20,7 @@ Some useful options for running benchmarks:
 
 **Custom command-line options:**
 
-* Disable output validation: -`-disable-validation` Skips the output validation in the nvFuser benchmarks.
+* Disable output validation: `--disable-validation` Skips the output validation in the nvFuser benchmarks.
 * Disable benchmarking: `--disable-benchmarking` Skips the nvFuser benchmarking, useful for only testing correctness of fusion definitions without benchmarking the fusions.
+* Run eager mode benchmarks: `--benchmark-eager`
+* Run torch.compile mode benchmarks: `--benchmark-torchcompile`
