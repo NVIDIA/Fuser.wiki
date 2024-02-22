@@ -1,4 +1,8 @@
-The python benchmarks use `pytest-benchmark` and `torch.profiler`.
+The python benchmarks use `pytest-benchmark` and `torch.profiler`. Most of the CPP benchmarks have been ported to Python. The key differences as compared to the CPP interface are:
+1. Validation: Python benchmarks validate the nvFuser output against torch output to verify correctness.
+2. PyTorch baselines (`torch.compile` and `eager`): Python benchmarks support benchmarking other executors such as `torch.compile` and `eager`.
+3. Python benchmarks use CUPTI (through `torch.profiler`) for accurate and low-overhead kernel measurements.
+
 ## Adding a benchmark
 To benchmark any target function, use `run_benchmark` (`python_benchmarks/core.py`):
 
