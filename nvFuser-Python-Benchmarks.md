@@ -26,11 +26,15 @@ The benchmark name should start with `test_` to be automatically discovered by `
 
 
 ## Executing benchmarks
-Running a benchmark file: `pytest [options] <benchmark-file>`.
+* Running a benchmark file: `pytest [options] <benchmark-file>`.
 
-Running the complete benchmark suite: `pytest [options] python_benchmarks/`
+* Running the complete benchmark suite: `pytest [options] python_benchmarks/`
 
-Some useful options for running benchmarks:
+* Sharding: Pytest is memory-intensive resulting in CPU OOMs when running a large number of tests. Sharding is recommended when running the complete benchmarking suite. We use `pytest-shard` in our CI. To execute a specific shard with `n` total shards: 
+
+    `pytest --shard-id=i --num-shards=n [options]` where `i = {0..n-1}`.
+
+### Some useful options for running benchmarks:
 
 **Pytest/Pytest-benchmark options:**
 
@@ -48,3 +52,4 @@ Some useful options for running benchmarks:
 ### Resources:
 1. Pytest: https://pytest-benchmark.readthedocs.io/en/latest/
 2. Pytest-benchmarks: https://pytest-benchmark.readthedocs.io/en/latest/index.html
+3. Pytest-shard: https://pypi.org/project/pytest-shard/
