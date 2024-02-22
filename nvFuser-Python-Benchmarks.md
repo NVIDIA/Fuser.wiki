@@ -1,14 +1,34 @@
-The python benchmarks use `pytest-benchmark` and `torch.profiler` 
-## Usage
-To benchmark any target function, use `run_benchmark` (implemented in `core.py`):
+The python benchmarks use `pytest-benchmark` and `torch.profiler`.
+## Adding a benchmark
+To benchmark any target function, use `run_benchmark` (`python_benchmarks/core.py`):
 
 `run_benchmark(benchmark, target_function, function_inputs, rounds=10, warmup_rounds=1)`
 
-By default, the target function is run for 10 iterations and 1 warmup iteration.
+**Arguments:**
+* benchmark: pytest-benchmark fixture passed to every function intended to be run as a benchmark by pytest.
+* target_function: Function to benchmark
+* function_inputs: List of inputs to the target_function
+* rounds: Number of rounds the target_function is run (Default = 10).
+* warmup_rounds: Number of warmup rounds the target_function is run before benchmarking (Default = 1).
 
-## Running benchmarks
-To run a suite of benchmarks, run the benchmark files through pytest.
-`pytest [options] <benchmark-file>`.
+Example:
+```
+# Parametrize over any number of arguments (e.g., input sizes, dtypes)
+@pytest.mark.parametrize("param1", ...)
+@pytest.mark.parametrize("param2", ...)
+def test_example_benchmark(````
+    benchmark, param1, param2, ...
+):
+   # Setup function inputs
+   run_benchmark(benchmark, target_function, function_inputs)
+```
+The benchmark name should start with `test_` to be automatically discovered by `pytest`.
+
+
+## Executing benchmarks
+Running a benchmark file: `pytest [options] <benchmark-file>`.
+
+Running the complete benchmark suite: `pytest [options] python_benchmarks/`
 
 Some useful options for running benchmarks:
 
@@ -24,3 +44,7 @@ Some useful options for running benchmarks:
 * Disable benchmarking: `--disable-benchmarking` Skips the nvFuser benchmarking, useful for only testing correctness of fusion definitions without benchmarking the fusions.
 * Run eager mode benchmarks: `--benchmark-eager`
 * Run torch.compile mode benchmarks: `--benchmark-torchcompile`
+
+### Resources:
+1. Pytest: https://pytest-benchmark.readthedocs.io/en/latest/
+2. Pytest-benchmarks: https://pytest-benchmark.readthedocs.io/en/latest/index.html
