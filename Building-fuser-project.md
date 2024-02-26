@@ -19,6 +19,7 @@ A few note on pytorch standalone build:
 2. there was some packaging issue with pytorch that has been patched (https://github.com/pytorch/pytorch/pull/97404), So as of today 3/31/2023, nightly pip wheel *should* work, but pytorch 2.0 pip wheel doesn't.
 3. ~~if you want to use `python setup.py install` or `python setup.py develop`, currently there's some packaging issue where the extension module is not picked up by the package. So you might want to run the command twice. See issue [Missing C.cpython-39-x86_64-linux-gnu.so after first install with clean build](https://github.com/NVIDIA/Fuser/issues/153)~~
 4. If you want to specify the C++ standard, use `--cpp=17` for C++17, and `--cpp=20` for C++20.
+5. setup.py is also being deprecated. `pip install -v --no-build-isolation --config-settings --build_option="--debug" -e .` This is what I used locally for debug build with pip editable installtion.
 
 # Note for developers
 
