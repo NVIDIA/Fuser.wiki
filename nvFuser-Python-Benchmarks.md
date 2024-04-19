@@ -6,14 +6,13 @@ The python benchmarks use `pytest-benchmark` and `torch.profiler`. Most of the C
 ## Adding a benchmark
 To benchmark any target function, use `run_benchmark` (`python_benchmarks/core.py`):
 
-`run_benchmark(benchmark, target_function, function_inputs, rounds=10, warmup_rounds=1)`
+`run_benchmark(benchmark, target_function, function_inputs, iobytes=None)`
 
 **Arguments:**
 * benchmark: pytest-benchmark fixture passed to every function intended to be run as a benchmark by pytest.
 * target_function: Function to benchmark
 * function_inputs: List of inputs to the target_function
-* rounds: Number of rounds the target_function is run (Default = 10).
-* warmup_rounds: Number of warmup rounds the target_function is run before benchmarking (Default = 1).
+* iobytes (Optional): This should be used for any executor other than nvFuser if the inputs/outputs are not the same as nvFuser. See PR #1725. By default, we compute the IObytes automatically based on the inputs/outputs of the target function.
 
 Example:
 ```
@@ -52,6 +51,7 @@ The benchmark name should start with `test_` to be automatically discovered by `
 * Disable benchmarking: `--disable-benchmarking` Skips the nvFuser benchmarking, useful for only testing correctness of fusion definitions without benchmarking the fusions.
 * Run eager mode benchmarks: `--benchmark-eager`
 * Run torch.compile mode benchmarks: `--benchmark-torchcompile`
+* Setting custom rounds / warmup-rounds: `--benchmark-rounds` and `--benchmark-warmup-rounds` can be used to override the default values (`rounds=10`, `warmup_rounds=1`)
 
 ### Resources:
 1. Pytest: https://pytest-benchmark.readthedocs.io/en/latest/
