@@ -16,6 +16,8 @@ Usage: !build [options]
       Run codegen diff jobs (slow): binary benchmark
     --dist
       [Experimental] Run nvfuser binary distributed tests
+    --pybench
+      Run python benchmark jobs in a fast way to check functionality
     --serde
       Run serialization and deserialization jobs
 ```
