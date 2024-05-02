@@ -17,7 +17,8 @@ Usage: !build [options]
     --dist
       [Experimental] Run nvfuser binary distributed tests
     --pybench
-      Run python benchmark jobs in a fast way to check functionality
+      Run python benchmark jobs with `--disable-benchmarking` to check 
+      functionality 
     --serde
       Run serialization and deserialization jobs
 ```
