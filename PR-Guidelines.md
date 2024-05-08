@@ -3,7 +3,7 @@
 To be written
 
 # PRs on Performance Optimization
-If performance optimization is the main purpose of your PR, follow the below guidelines. These are general guidelines and not strict requirements. Use your judgment or seek feedback to adapt them to each particular case.
+If performance optimization is the main purpose of your PR, follow the below guidelines. **These are general guidelines and not strict requirements**. Use your judgment or seek feedback to adapt them to each particular case.
 
 ## Overall Principles
 - Try to provide actual data rather than speculative discussions
