@@ -16,6 +16,8 @@ Usage: !build [options]
       Run codegen diff jobs (slow): binary benchmark
     --dist
       [Experimental] Run nvfuser binary distributed tests
+    --matmul-bench
+      Run python and binary matmul benchmark tests with LH plugin
     --pybench
       Run python benchmark jobs with `--disable-benchmarking` to check 
       functionality 
