@@ -36,6 +36,7 @@ The benchmark name should start with `test_` to be automatically discovered by `
 * Sharding: Pytest is memory-intensive resulting in CPU OOMs when running a large number of tests. Sharding is recommended when running the complete benchmarking suite. We use `pytest-shard` in our CI. To execute a specific shard with `n` total shards: 
 
     `NVFUSER_DISABLE=kernel_reuse pytest --shard-id=i --num-shards=n [options]` where `i = {0..n-1}`.
+* Running a subset of the inputs for any benchmark: `NVFUSER_DISABLE=kernel_reuse pytest <benchmark-file> --benchmark-num-inputs=10`. This will randomly sample 10 input sizes to run the given benchmark.
 
 _Note: It is recommended to disable kernel reuse to get reliable performance measurements in all benchmarks._
 
@@ -54,6 +55,7 @@ _Note: It is recommended to disable kernel reuse to get reliable performance mea
 * Run eager mode benchmarks: `--benchmark-eager`
 * Run torch.compile mode benchmarks: `--benchmark-torchcompile`
 * Setting custom rounds / warmup-rounds: `--benchmark-rounds` and `--benchmark-warmup-rounds` can be used to override the default values (`rounds=10`, `warmup_rounds=1`)
+* Running subset of input sizes: `--benchmark-num-inputs=n` will randomly sample `n` input sizes out of the complete input set to run the benchmark. This is useful for testing new changes.
 
 ### Resources:
 1. Pytest: https://pytest-benchmark.readthedocs.io/en/latest/
