@@ -83,7 +83,7 @@ Examples:
 ```shell
 $ python setup.py develop --debug
 $ gdb --args bin/nvfuser_tests --gtest_filter=<FILTER>
-(gdb) catch throw
+(gdb) catch throw nvfuser::nvfError
 (gdb) r
 ```
 
