@@ -19,7 +19,7 @@ detailed guide.
 ## Test nvfuser
 
 ```shell
-$ bin/nvfuser_tests [--gtest_filter=<FILTER_REGEX>]
+$ ./manual_ci.sh
 ```
 
 ## Benchmark nvfuser
