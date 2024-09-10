@@ -135,3 +135,8 @@ $ ncu -o <OUTPUT_NAME> <OTHER_OPTIONS> <CMD>
 ...
 ==PROF== Report: <OUTPUT_NAME>.ncu-rep
 ```
+
+When examine nvrtc compiled kernel, it's useful to associate cuda source file with the lowered device code. `-lineinfo` is useful for that as well as the source code.
+```
+$ NVFUSER_ENABLE=kernel_lineinfo NVFUSER_DUMP=cuda_to_file ncu <CMD>
+```
