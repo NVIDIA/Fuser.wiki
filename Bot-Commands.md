@@ -49,3 +49,4 @@ We have a convention that a patch version update indicates python API changes.
 This is why the job is named advisory.
 
 Remember, you always have to make sure the **jit_python_tests** passed.
+Those are built and tested on your current **PR head** commit.
