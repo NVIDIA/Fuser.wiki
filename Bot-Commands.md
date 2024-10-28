@@ -39,7 +39,7 @@ to catch any BC-breaking changes in python API.
 If your PR has python tests passed but *python_bc_advisory* tests failed, you have two options:
 
 1. Update the version.txt file. With that, the python_bc_advisory job will be *skipped*.
-We have a convention that a minor version update indicates python API changes.
+We have a convention that a patch version update indicates python API changes.
 
     Sometimes when two PRs are both bumping version.txt at the same time and the other was merged before yours,
     you may see this error.
