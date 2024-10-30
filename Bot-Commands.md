@@ -1,7 +1,7 @@
 *(This page is generated. Don't directly edit here. Your changes may be overwritten in future updates.)*
 
 > [!IMPORTANT]
-> Triggering CI pipeline with `!test` is still working in progress. Until you hear further notice that it's ready, please remain using `!build` as usual.
+> Triggering CI pipeline with `!test` is still working in progress. Until you hear further notice that it's ready, please keep using `!build` as usual.
 
 The `!build` command without any option runs a default set of jobs, including C++ and python tests, examples build and run, sanity checks, etc.
 
