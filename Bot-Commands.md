@@ -1,17 +1,41 @@
 *(This page is generated. Don't directly edit here. Your changes may be overwritten in future updates.)*
 
-> [!IMPORTANT]
-> Triggering CI pipeline with `!test` is still working in progress. Until you hear further notice that it's ready, please keep using `!build` as usual.
+## Bot commands
 
-The `!build` command without any option runs a default set of jobs, including C++ and python tests, examples build and run, sanity checks, etc.
+You may comment `!build` or `!test` on your PR to trigger internal CI pipelines to run builds and tests for your PR.
+This is necessary as there are currently two required checks (`build_image_{17, 20}`) that have to be passed
+before your PR can get merged.
+Both checks are only created from internal pipelines and not automatic GitHub actions.
 
-The default set of jobs **always** run regardless of extra build options, unless specified otherwise.
+CI pipelines can only be triggered by authorized users.
+If you're not an authorized user, please ping one of our maintainers to get help.
+
+> [!NOTE]
+> Checks with *Expected — Waiting for status to be reported* will **not** be reported automatically.
+> Authorized users need to use bot commands to trigger internal pipelines that report those job statuses.
+
+## Details about bot commands
+
+### `!build` command
+
+The `!build` command triggers a pipeline that runs only build jobs.
+No tests will be triggered.
+
+Use this command if your PR change is small, or safe to be merged while not causing funcitonality or performance issues.
+
+### `!test` command
+
+The `!test` command triggers a full pipeline, that runs build jobs first and test jobs afterwards.
+
+The `!test` command without any option runs a default set of jobs, including C++ and python tests, examples build and run, sanity checks, etc.
+
+The default set of jobs **always** run regardless of extra options, unless specified otherwise.
 
 You may use the options below to run **extra** optional tests.
 
 CI bot commands:
 ```
-Usage: !build [options]
+Usage: !test [options]
   Options:
     --diff
       Run codegen diff jobs (fast): python tests and binary tests
@@ -28,12 +52,14 @@ Usage: !build [options]
 
 Example:
 ```
-!build --diff
+!test --diff --diff-bench
 ```
-This runs the codegen diff jobs (fast) **in addition to** the default set of tests.
+This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in addition to** the default set of tests.
 
 
-### Re: jit_python_bc_advisory jobs
+## Details about CI jobs
+
+### jit_python_bc_advisory
 
 This job is created to detect backward compatibility (BC) breaking changes in **python** API.
 The job will build nvfuser from your **PR head** commit and run python tests from its **merge base** with the main branch,
@@ -48,8 +74,12 @@ We have a convention that a patch version update indicates python API changes.
     you may see this error.
     This reminds you that you may need to bump version.txt again.
 
-2. Ignore the failure in python_bc_advisory job, if it's for test only or you believe it's safe.
+2. Ignore the failure in python_bc_advisory job, if your PR is for test only or you believe it's safe.
 This is why the job is named advisory.
 
 Remember, you always have to make sure the **jit_python_tests** passed.
 Those are built and tested on your current **PR head** commit.
+
+### other jobs
+
+🚧 under construction 🚧
