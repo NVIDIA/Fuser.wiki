@@ -42,7 +42,8 @@ Usage: !test [options]
     --diff-bench
       Run codegen diff jobs (slow): binary benchmark
     --matmul-bench
-      Run python and binary matmul benchmark tests with LH plugin
+      Run python and binary matmul benchmark tests with internal heuristic 
+      plugin 
     --pybench
       Run python benchmark jobs with `--disable-benchmarking` to check 
       functionality 
