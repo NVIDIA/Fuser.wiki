@@ -16,6 +16,14 @@ If you're not an authorized user, please ping one of our maintainers to get help
 
 ## Details about bot commands
 
+We have mechanisms to cancel redundant pipelines from a same PR.
+A newly triggered pipeline will cancel all old existing pipelines from a same PR.
+
+If you need to keep multiple pipelines running to compare different implementations,
+you may open additional draft [DO NOT MERGE] PRs to test your implementations.
+
+Whenever a PR is closed (merged or not), all pipelines for that PR will be cancelled.
+
 ### `!build` command
 
 The `!build` command triggers a pipeline that runs only build jobs.
