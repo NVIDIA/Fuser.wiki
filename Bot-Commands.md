@@ -53,8 +53,10 @@ Usage: !test [options]
       Run python and binary matmul benchmark tests with internal heuristic 
       plugin 
     --pybench
-      Run python benchmark jobs with `--disable-benchmarking` to check 
-      functionality 
+      Run a fraction of python benchmark jobs
+    --pybench-full
+      Run full python benchmark jobs. Very slow. May take days. It's 
+      recommended to use --pybench in general
     --serde
       Run serialization and deserialization jobs
 ```
