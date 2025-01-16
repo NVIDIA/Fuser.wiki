@@ -58,6 +58,6 @@ _Note: It is recommended to disable kernel reuse to get reliable performance mea
 * Running subset of input sizes: `--benchmark-num-inputs=n` will randomly sample `n` input sizes out of the complete input set to run the benchmark. This is useful for testing new changes.
 
 ### Resources:
-1. Pytest: https://pytest-benchmark.readthedocs.io/en/latest/
+1. Pytest: https://docs.pytest.org/en/stable/
 2. Pytest-benchmarks: https://pytest-benchmark.readthedocs.io/en/latest/index.html
 3. Pytest-shard: https://pypi.org/project/pytest-shard/
