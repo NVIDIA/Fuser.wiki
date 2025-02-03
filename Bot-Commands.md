@@ -72,11 +72,11 @@ This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in additio
 
 ### jit_python_bc_advisory
 
-This job is created to detect backward compatibility (BC) breaking changes in **python** API.
-The job will build nvfuser from your **PR head** commit and run python tests from its **merge base** with the main branch,
+This job is created to detect backward compatibility (BC) breaking changes in <ins>python</ins> API.
+The job will build nvfuser from your **PR head** commit and run <ins>python tests</ins> from its **merge base** with the main branch,
 to catch any BC-breaking changes in python API.
 
-If your PR has python tests passed but *python_bc_advisory* tests failed, you have two options:
+If your PR has python tests passed but *python_bc_advisory* tests failed, you have a few options:
 
 1. Update the version.txt file. With that, the python_bc_advisory job will be *skipped*.
 We have a convention that a patch version update indicates python API changes.
@@ -85,8 +85,14 @@ We have a convention that a patch version update indicates python API changes.
     you may see this error.
     This reminds you that you may need to bump version.txt again.
 
-2. Ignore the failure in python_bc_advisory job, if your PR is for test only or you believe it's safe.
+2. Ignore the failure in python_bc_advisory job, if your PR change is small or you believe it's safe.
 This is why the job is named advisory.
+
+3. There are rare cases that you updated some python tests in your PR,
+and those (updated) tests passed in jit_python_tests job but failed in the jit_python_bc_advisory job.
+
+    You may want to check if the old python tests are valid tests and if they pass on main.
+    If so, you may need to check why those (old) tests failed on your PR build.
 
 Remember, you always have to make sure the **jit_python_tests** passed.
 Those are built and tested on your current **PR head** commit.
