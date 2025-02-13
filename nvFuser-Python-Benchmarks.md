@@ -83,7 +83,7 @@ def test_{benchmark}_baseline_benchmark(
     run_benchmark(benchmark, benchmark_fn, function_inputs)
 ```
 
-3. For benchmarks for backward pass, the forward function is compiled, and only the backward call is profiled. The utility function `unary_bwd_torch` is used. The inputs here are: `[output, grad, fwd_inputs]`. The inputs to forward function are used to clear gradients.
+3. For benchmarks for backward pass, the forward function is compiled, and only the backward call is profiled. The utility function `unary_bwd_torch` is used. The inputs here are: `[output, grad, fwd_inputs]`. The inputs to forward function are used to clear gradients. These benchmarks should also set the `iobytes` since all the inputs/outputs of the backward pass are not explicit (for instance, intermediate variables saved from forward for backward or the computed gradients).
 
 ### Resources:
 1. Pytest: https://docs.pytest.org/en/stable/
