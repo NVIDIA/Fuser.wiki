@@ -67,6 +67,14 @@ Example:
 ```
 This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in addition to** the default set of tests.
 
+> [!NOTE]
+> If you see an error similar like `nvfuser-ci — CI script failed. If retry doesn't work, please contact maintainers with reference A#1234.`
+> after trying to start a pipeline,
+> first check if your PR has a merge conflict with the main branch.
+> If so, resolve the conflict first before starting a new pipeline.
+> If not, check mailing list/slack/teams and see if there are any IPP anouncement about Jenkins outages.
+> Wait for 5 - 10 minutes and retry a new pipeline.
+> If it still doesn't work, raise an issue with CI maintainers with the reference number.
 
 ## Details about CI jobs
 
