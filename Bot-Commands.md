@@ -72,7 +72,7 @@ This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in additio
 > after trying to start a pipeline,
 > first check if your PR has a merge conflict with the main branch.
 > If so, resolve the conflict first before starting a new pipeline.
-> If not, check mailing list/slack/teams and see if there are any IPP anouncement about Jenkins outages.
+> If not, check mailing list/team and direct messages and see if there are any anouncement about CI infra outages.
 > Wait for 5 - 10 minutes and retry a new pipeline.
 > If it still doesn't work, raise an issue with CI maintainers with the reference number.
 
