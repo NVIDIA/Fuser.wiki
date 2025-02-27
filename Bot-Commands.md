@@ -3,7 +3,7 @@
 ## Bot commands
 
 You may comment `!build` or `!test` on your PR to trigger internal CI pipelines to run builds and tests for your PR.
-This is necessary as there are currently two required checks (`build_image_{17, 20}`) that have to be passed
+This is necessary as there are currently several required checks (`build_image_20`, c++ and python lint) that have to be passed
 before your PR can get merged.
 Both checks are only created from internal pipelines and not automatic GitHub actions.
 
