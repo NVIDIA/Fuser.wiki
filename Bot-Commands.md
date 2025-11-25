@@ -49,6 +49,9 @@ Usage: !test [options]
       Run codegen diff jobs (fast): python tests and binary tests
     --diff-bench
       Run codegen diff jobs (slow): binary benchmark
+    --diff-only
+      ONLY runs codegen diff jobs (fast). Default set of test jobs WILL NOT 
+      run. 
     --matmul-bench
       Run python and binary matmul benchmark tests with internal heuristic 
       plugin 
@@ -61,11 +64,21 @@ Usage: !test [options]
       Run serialization and deserialization jobs
 ```
 
+> [!IMPORTANT]
+> The `--diff-only` option is mutually exclusive with all other options. If you use `--diff-only` with any other option, the pipeline will fail immediately.
+>
+> `--diff-only` runs only the codegen diff jobs (fast), not the codegen diff jobs (slow).
+
 Example:
 ```
 !test --diff --diff-bench
 ```
 This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in addition to** the default set of tests.
+
+```
+!test --diff-only
+```
+This runs **only** the codegen diff jobs (fast). The default set of tests will **not** run.
 
 > [!NOTE]
 > If you see an error similar like `nvfuser-ci — CI script failed. If retry doesn't work, please contact maintainers with reference A#1234.`
@@ -77,6 +90,14 @@ This runs the codegen diff jobs (fast) and codegen diff jobs (slow) **in additio
 > If it still doesn't work, raise an issue with CI maintainers with the reference number.
 
 ## Details about CI jobs
+
+### --diff-only mode
+
+The `--diff-only` option runs only the build stage and codegen diff jobs (fast), skipping all default test jobs. The codegen diff jobs (slow) are not run.
+
+Use this when you only need to check for code generation changes without running the full test suite. This significantly reduces pipeline time and resource usage.
+
+This option cannot be combined with other options like `--diff`, `--diff-bench`, `--serde`, `--pybench`, etc.
 
 ### jit_python_bc_advisory
 
